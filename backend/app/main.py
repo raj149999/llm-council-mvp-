@@ -14,7 +14,7 @@ from .database import init_db, save_council, get_council, list_councils
 from .prompts import ADVISORS, advisor_prompt, reviewer_prompt, chairman_prompt
 
 load_dotenv()
-MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
 MAX_QUESTION_CHARS = int(os.getenv("MAX_QUESTION_CHARS", "2000"))
 client = AsyncOpenAI(
     api_key=os.getenv("OPENAI_API_KEY") or os.getenv("GROQ_API_KEY") or "missing-key",
@@ -76,15 +76,15 @@ async def run_council(payload: CouncilRequest):
         raise HTTPException(status_code=503, detail="Set GROQ_API_KEY in backend environment variables.")
     question = payload.question.strip()
     context = payload.context.strip()
-    advisor_prompts = [(advisor_prompt(a["name"], a["style"], question, context), 180) for a in ADVISORS]
+    advisor_prompts = [(advisor_prompt(a["name"], a["style"], question, context), 900) for a in ADVISORS]
     advisor_results = await ask_sequence(advisor_prompts)
     advisors = [{"name": a["name"], "content": content} for a, content in zip(ADVISORS, advisor_results)]
     shuffled = advisors.copy()
     random.SystemRandom().shuffle(shuffled)
     anonymous = [{"letter": chr(65 + i), "content": item["content"]} for i, item in enumerate(shuffled)]
     review_prompt = reviewer_prompt(question, anonymous)
-    reviews = await ask_sequence([(review_prompt, 180), (review_prompt, 180)])
-    verdict = (await ask_sequence([(chairman_prompt(question, context, advisors, reviews), 700)]))[0]
+    reviews = await ask_sequence([(review_prompt, 900), (review_prompt, 900)])
+    verdict = (await ask_sequence([(chairman_prompt(question, context, advisors, reviews), 2200)]))[0]
     session = {
         "id": str(uuid.uuid4()), "question": question, "context": context,
         "verdict": verdict, "advisors": advisors, "reviews": reviews,
