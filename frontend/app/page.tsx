@@ -106,7 +106,7 @@ export default function Home() {
               <textarea id="question" value={question} onChange={e => setQuestion(e.target.value)} placeholder="Example: Should I build an AI SaaS product while studying, or focus on getting an internship first?" minLength={10} maxLength={5000} required />
               <label htmlFor="context" className="context-label">ADD CONTEXT <span>OPTIONAL</span></label>
               <textarea id="context" className="context-input" value={context} onChange={e => setContext(e.target.value)} placeholder="Constraints, budget, timeline, experience, goals, evidence…" maxLength={10000} />
-              <div className="form-bottom"><span>11 model calls per full council · API usage applies</span><button className="run-btn" disabled={loading || question.trim().length < 10}>{loading ? "Council running…" : "Convene council  ↗"}</button></div>
+              <div className="form-bottom"><span>8 model calls per full council · API usage applies</span><button className="run-btn" disabled={loading || question.trim().length < 10}>{loading ? "Council running…" : "Convene council  ↗"}</button></div>
             </form>
             {loading && <div className="loading-line"><span className="spinner" />{stage}</div>}
             {error && <div className="error-box">{error}</div>}
