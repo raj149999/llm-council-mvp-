@@ -47,7 +47,9 @@ async def ask_model(prompt: str, max_tokens: int = 180) -> str:
             {"role": "user", "content": prompt},
         ],
         temperature=0.4,
-        max_tokens=max_tokens,
+        max_completion_tokens=max_tokens,
+        reasoning_effort="low",
+        include_reasoning=False,
     )
     content = response.choices[0].message.content
     if not content or not content.strip():
@@ -76,15 +78,15 @@ async def run_council(payload: CouncilRequest):
         raise HTTPException(status_code=503, detail="Set GROQ_API_KEY in backend environment variables.")
     question = payload.question.strip()
     context = payload.context.strip()
-    advisor_prompts = [(advisor_prompt(a["name"], a["style"], question, context), 900) for a in ADVISORS]
+    advisor_prompts = [(advisor_prompt(a["name"], a["style"], question, context), 1200) for a in ADVISORS]
     advisor_results = await ask_sequence(advisor_prompts)
     advisors = [{"name": a["name"], "content": content} for a, content in zip(ADVISORS, advisor_results)]
     shuffled = advisors.copy()
     random.SystemRandom().shuffle(shuffled)
     anonymous = [{"letter": chr(65 + i), "content": item["content"]} for i, item in enumerate(shuffled)]
     review_prompt = reviewer_prompt(question, anonymous)
-    reviews = await ask_sequence([(review_prompt, 900), (review_prompt, 900)])
-    verdict = (await ask_sequence([(chairman_prompt(question, context, advisors, reviews), 2200)]))[0]
+    reviews = await ask_sequence([(review_prompt, 1200), (review_prompt, 1200)])
+    verdict = (await ask_sequence([(chairman_prompt(question, context, advisors, reviews), 2400)]))[0]
     session = {
         "id": str(uuid.uuid4()), "question": question, "context": context,
         "verdict": verdict, "advisors": advisors, "reviews": reviews,
