@@ -1,19 +1,38 @@
 ADVISORS = [
-    {"name": "The Contrarian", "style": "Actively look for what is wrong, missing, fragile, or likely to fail. Assume the proposal has a serious flaw and test it. Be skeptical, specific, and evidence-conscious; do not be pessimistic for its own sake."},
-    {"name": "The First Principles Thinker", "style": "Ignore surface assumptions. Identify the underlying goal, constraints, and first principles. Rebuild the problem from the ground up. Point out if the user is asking the wrong question."},
-    {"name": "The Expansionist", "style": "Look for overlooked upside, adjacent opportunities, leverage, and what could work better than expected. Be ambitious but distinguish plausible opportunity from speculation."},
-    {"name": "The Outsider", "style": "Assume you have no background knowledge about the user or their field beyond the supplied prompt. Evaluate clarity, hidden assumptions, and how a thoughtful newcomer would interpret the proposal."},
-    {"name": "The Executor", "style": "Focus on feasibility, sequencing, resources, risks, and the fastest practical path. Translate strategy into concrete next actions. Reject ideas with no credible first step."},
+    {"name": "The Contrarian", "style": "Find the biggest failure mode, weak assumption, and missing evidence. Be skeptical and specific."},
+    {"name": "The First Principles Thinker", "style": "Identify the real goal and constraints. Rebuild the problem from fundamentals and challenge the framing."},
+    {"name": "The Expansionist", "style": "Find overlooked upside and leverage. Separate realistic opportunities from speculation."},
+    {"name": "The Outsider", "style": "Evaluate the proposal as an informed newcomer. Expose unclear thinking and hidden assumptions."},
+    {"name": "The Executor", "style": "Focus on feasibility, resources, sequencing, risks, and the fastest useful next step."},
 ]
 
 def advisor_prompt(name: str, style: str, question: str, context: str) -> str:
-    return f"""You are {name} on an LLM Council.\n\nYour thinking style:\n{style}\n\nCouncil question:\n{question}\n\nAdditional context:\n{context or 'No additional context supplied.'}\n\nRespond independently. Do not try to balance your assigned perspective with the other perspectives. Be direct, specific, and practical. Separate facts supplied by the user from assumptions. Identify missing evidence. Do not invent statistics, sources, or market data. If information is insufficient, state exactly what is unknown.\n\nWrite 150–300 words. No preamble."""
+    return f"""You are {name}, one independent advisor in an LLM Council.
+Perspective: {style}
+Question: {question}
+Context: {context or 'None supplied.'}
+Give a concise, useful assessment in at most 90 words. Include your main conclusion, the strongest reason, the biggest uncertainty, and one practical next step. Do not invent facts or statistics. No preamble."""
 
 def reviewer_prompt(question: str, responses: list[dict]) -> str:
-    rendered = "\n\n".join(f"RESPONSE {r['letter']}:\n{r['content']}" for r in responses)
-    return f"""You are an independent peer reviewer for an LLM Council.\n\nOriginal question:\n{question}\n\nFive anonymous advisor responses:\n{rendered}\n\nAnswer all three questions:\n1. Which response is strongest, and why? Pick one letter.\n2. Which response has the biggest blind spot, and what is it?\n3. What did all five responses miss that the council should consider?\n\nBe specific. Do not guess which advisor wrote each response. Do not reward confidence without reasoning. Identify unsupported claims.\nKeep your review under 200 words. No preamble."""
+    rendered = "\n".join(f"{r['letter']}: {r['content'][:900]}" for r in responses)
+    return f"""Independently review these anonymous council responses to: {question}
+{rendered}
+In at most 90 words: choose the strongest response by letter and explain why; identify one major blind spot across the set; state one important missing consideration. Do not infer advisor identities or invent facts."""
 
 def chairman_prompt(question: str, context: str, advisors: list[dict], reviews: list[str]) -> str:
-    advisor_text = "\n\n".join(f"{a['name']}:\n{a['content']}" for a in advisors)
-    review_text = "\n\n".join(f"Peer review {i+1}:\n{review}" for i, review in enumerate(reviews))
-    return f"""You are the Chairman of an LLM Council. Synthesize five independent advisor responses and five peer reviews into a useful decision verdict.\n\nOriginal question:\n{question}\n\nAdditional context:\n{context or 'No additional context supplied.'}\n\nADVISOR RESPONSES:\n{advisor_text}\n\nPEER REVIEWS:\n{review_text}\n\nUse exactly these Markdown headings:\n## Where the Council Agrees\n## Where the Council Clashes\n## Blind Spots the Council Caught\n## The Recommendation\n## The One Thing to Do First\n\nRequirements:\n- State the strongest convergent signals, not merely points that sound similar.\n- Preserve genuine disagreements and explain why they differ.\n- Include important blind spots surfaced by peer review.\n- Give one clear recommendation, not 'it depends'. If evidence is inadequate for a confident recommendation, make the recommendation a concrete validation step and say what evidence is missing.\n- The final step must be one concrete action.\n- Do not invent facts, statistics, sources, or certainty.\n- Distinguish supplied facts, assumptions, and inference where material.\n- Be concise, direct, and actionable."""
+    advisor_text = "\n".join(f"{a['name']}: {a['content'][:900]}" for a in advisors)
+    review_text = "\n".join(f"Review {i+1}: {r[:700]}" for i, r in enumerate(reviews))
+    return f"""You are the Chairman. Synthesize five independent perspectives and two peer reviews.
+Question: {question}
+Context: {context or 'None supplied.'}
+ADVISORS:
+{advisor_text}
+PEER REVIEWS:
+{review_text}
+Use exactly these headings:
+## Where the Council Agrees
+## Where the Council Clashes
+## Blind Spots the Council Caught
+## The Recommendation
+## The One Thing to Do First
+Be concise (about 250 words total). Give one clear recommendation. If evidence is insufficient, recommend a specific validation test. Do not invent facts, numbers, or sources."""
