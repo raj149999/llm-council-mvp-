@@ -14,14 +14,14 @@ from .database import init_db, save_council, get_council, list_councils
 from .prompts import ADVISORS, advisor_prompt, reviewer_prompt, chairman_prompt
 
 load_dotenv()
-MODEL = os.getenv("LLM_MODEL", "gpt-4.1-mini")
+MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
 MAX_QUESTION_CHARS = int(os.getenv("MAX_QUESTION_CHARS", "2000"))
 client = AsyncOpenAI(
-    api_key=os.getenv("OPENAI_API_KEY") or "missing-key",
-    base_url=os.getenv("OPENAI_BASE_URL") or None,
+    api_key=os.getenv("OPENAI_API_KEY") or os.getenv("GROQ_API_KEY") or "missing-key",
+    base_url=os.getenv("OPENAI_BASE_URL") or "https://api.groq.com/openai/v1",
 )
 
-app = FastAPI(title="LLM Council API", version="0.2.0")
+app = FastAPI(title="LLM Council API", version="0.3.0")
 origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if x.strip()]
 app.add_middleware(
     CORSMiddleware,
@@ -47,46 +47,44 @@ async def ask_model(prompt: str, max_tokens: int = 180) -> str:
             {"role": "user", "content": prompt},
         ],
         temperature=0.4,
-        max_completion_tokens=max_tokens,
+        max_tokens=max_tokens,
     )
     content = response.choices[0].message.content
-    if not content:
-        raise RuntimeError("The model returned an empty response.")
+    if not content or not content.strip():
+        raise RuntimeError(f"Model {MODEL} returned empty content (finish_reason={response.choices[0].finish_reason}).")
     return content.strip()
 
-async def gather_or_raise(coros):
-    results = await asyncio.gather(*coros, return_exceptions=True)
-    errors = [r for r in results if isinstance(r, Exception)]
-    if errors:
-        first = errors[0]
-        if "rate_limit" in str(first).lower() or "429" in str(first):
-            raise HTTPException(status_code=503, detail="Groq free-tier rate limit reached. Wait 60 seconds and retry; this run was stopped safely.")
-        raise HTTPException(status_code=502, detail=f"AI provider error: {str(first)[:500]}")
+async def ask_sequence(prompts):
+    # Keep calls sequential to avoid burst TPM exhaustion on the free tier.
+    results = []
+    for prompt, limit in prompts:
+        try:
+            results.append(await ask_model(prompt, limit))
+        except Exception as exc:
+            if "rate_limit" in str(exc).lower() or "429" in str(exc):
+                raise HTTPException(status_code=503, detail="Groq free-tier rate limit reached. Wait 60 seconds and retry.")
+            raise HTTPException(status_code=502, detail=f"AI provider error: {str(exc)[:400]}")
     return results
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "model": MODEL, "api_key_configured": bool(os.getenv("OPENAI_API_KEY"))}
+    return {"status": "ok", "model": MODEL, "api_key_configured": bool(os.getenv("OPENAI_API_KEY") or os.getenv("GROQ_API_KEY"))}
 
 @app.post("/api/councils")
 async def run_council(payload: CouncilRequest):
-    if not os.getenv("OPENAI_API_KEY"):
-        raise HTTPException(status_code=503, detail="Set OPENAI_API_KEY in backend environment variables.")
+    if not (os.getenv("OPENAI_API_KEY") or os.getenv("GROQ_API_KEY")):
+        raise HTTPException(status_code=503, detail="Set GROQ_API_KEY in backend environment variables.")
     question = payload.question.strip()
     context = payload.context.strip()
-    advisor_results = await gather_or_raise([
-        ask_model(advisor_prompt(a["name"], a["style"], question, context), 180)
-        for a in ADVISORS
-    ])
+    advisor_prompts = [(advisor_prompt(a["name"], a["style"], question, context), 180) for a in ADVISORS]
+    advisor_results = await ask_sequence(advisor_prompts)
     advisors = [{"name": a["name"], "content": content} for a, content in zip(ADVISORS, advisor_results)]
     shuffled = advisors.copy()
     random.SystemRandom().shuffle(shuffled)
     anonymous = [{"letter": chr(65 + i), "content": item["content"]} for i, item in enumerate(shuffled)]
-    # Two independent reviewers keep the complete run below Groq's free-tier request and token budgets.
-    reviews = await gather_or_raise([
-        ask_model(reviewer_prompt(question, anonymous), 160) for _ in range(2)
-    ])
-    verdict = await ask_model(chairman_prompt(question, context, advisors, reviews), 650)
+    review_prompt = reviewer_prompt(question, anonymous)
+    reviews = await ask_sequence([(review_prompt, 180), (review_prompt, 180)])
+    verdict = (await ask_sequence([(chairman_prompt(question, context, advisors, reviews), 700)]))[0]
     session = {
         "id": str(uuid.uuid4()), "question": question, "context": context,
         "verdict": verdict, "advisors": advisors, "reviews": reviews,
