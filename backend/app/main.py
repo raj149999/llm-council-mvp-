@@ -49,7 +49,6 @@ async def ask_model(prompt: str, max_tokens: int = 180) -> str:
         temperature=0.4,
         max_completion_tokens=max_tokens,
         reasoning_effort="low",
-        include_reasoning=False,
     )
     content = response.choices[0].message.content
     if not content or not content.strip():
