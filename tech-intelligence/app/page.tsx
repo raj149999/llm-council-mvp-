@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, ArrowUpRight, Send, Sparkles, Bookmark, Radio } from "lucide-react";
 type Article={id:string;title:string;link:string;source:string;category:string;date:string;excerpt:string};
-const categories=["All","AI","Funding","Startups","Big Tech","Research","Developers","Cybersecurity"];\nconst dateRanges=[{label:"Any time",days:0},{label:"Last 24 hours",days:1},{label:"Last 7 days",days:7},{label:"Last 30 days",days:30},{label:"Last 2 months",days:60},{label:"Last 6 months",days:180},{label:"Last year",days:365}];
+const categories=["All","AI","Funding","Startups","Big Tech","Research","Developers","Cybersecurity"];
+const dateRanges=[{label:"Any time",days:0},{label:"Last 24 hours",days:1},{label:"Last 7 days",days:7},{label:"Last 30 days",days:30},{label:"Last 2 months",days:60},{label:"Last 6 months",days:180},{label:"Last year",days:365}];
 function timeAgo(date:string){if(!date)return "Recent";const d=Date.now()-new Date(date).getTime();if(!Number.isFinite(d)||d<0)return "Recent";const h=Math.floor(d/3600000);return h<1?"Just now":h<24?`${h}h ago`:`${Math.floor(h/24)}d ago`;}
 export default function Home(){
  const [articles,setArticles]=useState<Article[]>([]),[category,setCategory]=useState("All"),[dateRange,setDateRange]=useState("0"),[dateFrom,setDateFrom]=useState(""),[dateTo,setDateTo]=useState(""),[query,setQuery]=useState(""),[loading,setLoading]=useState(true),[online,setOnline]=useState(0),[feedCount,setFeedCount]=useState(10),[fundingStories,setFundingStories]=useState(0),[updated,setUpdated]=useState(""),[question,setQuestion]=useState(""),[answer,setAnswer]=useState("Ask me about the stories in today’s feed — funding, research, companies and what it means."),[asking,setAsking]=useState(false),[saved,setSaved]=useState<string[]>([]);
