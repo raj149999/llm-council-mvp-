@@ -25,7 +25,22 @@ const feeds = [
   {name:"Tesla Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Tesla+company+technology&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"AMD Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=AMD+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"Intel Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Intel+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"TSMC Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=TSMC+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"}
+  {name:"TSMC Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=TSMC+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"TechNode China Tech",category:"China Tech",url:"https://technode.com/feed/"},
+  {name:"SCMP China Tech",category:"China Tech",url:"https://www.scmp.com/rss/91/feed"},
+  {name:"Alibaba Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Alibaba+Qwen+cloud+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Tencent Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Tencent+Hunyuan+WeChat+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"ByteDance Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=ByteDance+Doubao+TikTok+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Huawei Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Huawei+Ascend+HarmonyOS+technology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Xiaomi Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Xiaomi+EV+smartphone+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Baidu Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Baidu+ERNIE+AI+Apollo+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"DeepSeek Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=DeepSeek+AI+model+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"BYD Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=BYD+electric+vehicle+battery+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"DJI Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=DJI+drones+camera+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"CATL Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=CATL+battery+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"SMIC Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=SMIC+semiconductor+chip+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"ZTE Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=ZTE+telecom+technology+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Lenovo Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Lenovo+AI+PC+company&hl=en-US&gl=US&ceid=US%3Aen"}
 ];
 const fundingPattern = /\b(fund(?:ing|raise|raises|raised|raising)?|series [a-f]|seed round|venture capital|\bvc\b|investment|investor|raised?\s+\$|million round|billion round|valuation|acqui(?:re|res|red|sition)|merger|deal)\b/i;
 export async function GET() {
