@@ -43,15 +43,8 @@ const feeds = [
   {name:"Lenovo Watch",category:"China Hardware",url:"https://news.google.com/rss/search?q=Lenovo+AI+PC+company&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"China Startup Funding",category:"China Funding",url:"https://news.google.com/rss/search?q=China+startup+funding+venture+capital+investment+round&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"China Tech Business",category:"China Business",url:"https://news.google.com/rss/search?q=China+technology+company+revenue+earnings+market+share&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"India Tech & Startups",category:"India",url:"https://news.google.com/rss/search?q=(India+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-IN&gl=IN&ceid=IN:en"},
-  {name:"Japan Tech & Startups",category:"Japan",url:"https://news.google.com/rss/search?q=(Japan+technology+OR+AI+OR+startup+funding+OR+robotics+OR+semiconductor)&hl=en-US&gl=JP&ceid=JP:en"},
-  {name:"Europe Tech & Startups",category:"Europe",url:"https://news.google.com/rss/search?q=(Europe+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-US&gl=GB&ceid=GB:en"},
-  {name:"South America Tech & Startups",category:"South America",url:"https://news.google.com/rss/search?q=(Brazil+OR+Argentina+OR+Chile+OR+Colombia)+technology+OR+AI+OR+startup+funding&hl=en-US&gl=BR&ceid=BR:en"},
-  {name:"Middle East Tech & Startups",category:"Middle East",url:"https://news.google.com/rss/search?q=(Middle+East+OR+UAE+OR+Saudi+Arabia+OR+Israel)+technology+OR+AI+OR+startup+funding&hl=en-US&gl=AE&ceid=AE:en"},
-  {name:"Australia & New Zealand Tech",category:"Australia & NZ",url:"https://news.google.com/rss/search?q=(Australia+OR+New+Zealand)+technology+OR+AI+OR+startup+funding+OR+semiconductor&hl=en-AU&gl=AU&ceid=AU:en"},
   {name:"Canada Technology & Startups",category:"Canada",url:"https://news.google.com/rss/search?q=(Canada+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-CA&gl=CA&ceid=CA:en"},
   {name:"Mexico Technology & Startups",category:"Mexico",url:"https://news.google.com/rss/search?q=(Mexico+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=es-419&gl=MX&ceid=MX:es"},
-  {name:"United States Technology & Startups",category:"United States",url:"https://news.google.com/rss/search?q=(United+States+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-US&gl=US&ceid=US:en"},
   {name:"India Technology & Startups",category:"India",url:"https://news.google.com/rss/search?q=(India+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-IN&gl=IN&ceid=IN:en"},
   {name:"Japan Technology & Startups",category:"Japan",url:"https://news.google.com/rss/search?q=(Japan+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-US&gl=JP&ceid=JP:en"},
   {name:"United Kingdom Technology & Startups",category:"United Kingdom",url:"https://news.google.com/rss/search?q=(United+Kingdom+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-GB&gl=GB&ceid=GB:en"},
@@ -69,8 +62,6 @@ const feeds = [
   {name:"Israel Technology & Startups",category:"Israel",url:"https://news.google.com/rss/search?q=(Israel+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-US&gl=IL&ceid=IL:en"},
   {name:"Australia Technology & Startups",category:"Australia",url:"https://news.google.com/rss/search?q=(Australia+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-AU&gl=AU&ceid=AU:en"},
   {name:"New Zealand Technology & Startups",category:"New Zealand",url:"https://news.google.com/rss/search?q=(New+Zealand+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-NZ&gl=NZ&ceid=NZ:en"},
-  {name:"United States Tech & Startups",category:"United States",url:"https://news.google.com/rss/search?q=(United+States+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-US&gl=US&ceid=US:en"},
-  {name:"Mexico Tech & Startups",category:"Mexico",url:"https://news.google.com/rss/search?q=(Mexico+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-US&gl=MX&ceid=MX:en"}
 ];
 const fundingPattern = /\b(fund(?:ing|raise|raises|raised|raising)?|series [a-f]|seed round|venture capital|\bvc\b|investment|investor|raised?\s+\$|million round|billion round|valuation|acqui(?:re|res|red|sition)|merger|deal)\b/i;
 export async function GET() {
