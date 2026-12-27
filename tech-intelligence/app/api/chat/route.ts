@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
-    const { question, articles } = await req.json();
+    const { question, articles, language } = await req.json();
     if (!question || typeof question !== "string") {
       return NextResponse.json({ error: "Ask a question first." }, { status: 400 });
     }
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
         messages: [
           {
             role: "system",
-            content: "You are Signal's technology news analyst. Answer clearly and concisely. Use only the supplied news context for claims about current events. If the context does not contain the answer, say so and suggest what to check. Never invent funding amounts, dates, companies or sources. Mention source names and include article URLs when relevant. Explain why a story matters.",
+            content: "You are Signal's technology news analyst. Answer in the requested language: ${typeof language === 'string' ? language : 'English'}. Answer clearly and concisely. Use only the supplied news context for claims about current events. If the context does not contain the answer, say so and suggest what to check. Never invent funding amounts, dates, companies or sources. Mention source names and include article URLs when relevant. Explain why a story matters.",
           },
           {
             role: "user",
