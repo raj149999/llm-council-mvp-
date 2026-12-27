@@ -28,19 +28,21 @@ const feeds = [
   {name:"TSMC Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=TSMC+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"TechNode China Tech",category:"China Tech",url:"https://technode.com/feed/"},
   {name:"SCMP China Tech",category:"China Tech",url:"https://www.scmp.com/rss/91/feed"},
-  {name:"Alibaba Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Alibaba+Qwen+cloud+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"Tencent Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Tencent+Hunyuan+WeChat+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"ByteDance Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=ByteDance+Doubao+TikTok+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Alibaba Watch",category:"China AI",url:"https://news.google.com/rss/search?q=Alibaba+Qwen+cloud+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Tencent Watch",category:"China AI",url:"https://news.google.com/rss/search?q=Tencent+Hunyuan+WeChat+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"ByteDance Watch",category:"China AI",url:"https://news.google.com/rss/search?q=ByteDance+Doubao+TikTok+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"Huawei Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Huawei+Ascend+HarmonyOS+technology&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"Xiaomi Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Xiaomi+EV+smartphone+AI+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"Baidu Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Baidu+ERNIE+AI+Apollo+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"DeepSeek Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=DeepSeek+AI+model+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"BYD Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=BYD+electric+vehicle+battery+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"DJI Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=DJI+drones+camera+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"CATL Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=CATL+battery+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"SMIC Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=SMIC+semiconductor+chip+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Baidu Watch",category:"China AI",url:"https://news.google.com/rss/search?q=Baidu+ERNIE+AI+Apollo+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"DeepSeek Watch",category:"China AI",url:"https://news.google.com/rss/search?q=DeepSeek+AI+model+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"BYD Watch",category:"China EV",url:"https://news.google.com/rss/search?q=BYD+electric+vehicle+battery+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"DJI Watch",category:"China Hardware",url:"https://news.google.com/rss/search?q=DJI+drones+camera+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"CATL Watch",category:"China EV",url:"https://news.google.com/rss/search?q=CATL+battery+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"SMIC Watch",category:"China Chips",url:"https://news.google.com/rss/search?q=SMIC+semiconductor+chip+company&hl=en-US&gl=US&ceid=US%3Aen"},
   {name:"ZTE Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=ZTE+telecom+technology+company&hl=en-US&gl=US&ceid=US%3Aen"},
-  {name:"Lenovo Watch",category:"China Tech",url:"https://news.google.com/rss/search?q=Lenovo+AI+PC+company&hl=en-US&gl=US&ceid=US%3Aen"}
+  {name:"Lenovo Watch",category:"China Hardware",url:"https://news.google.com/rss/search?q=Lenovo+AI+PC+company&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"China Startup Funding",category:"China Funding",url:"https://news.google.com/rss/search?q=China+startup+funding+venture+capital+investment+round&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"China Tech Business",category:"China Business",url:"https://news.google.com/rss/search?q=China+technology+company+revenue+earnings+market+share&hl=en-US&gl=US&ceid=US%3Aen"}
 ];
 const fundingPattern = /\b(fund(?:ing|raise|raises|raised|raising)?|series [a-f]|seed round|venture capital|\bvc\b|investment|investor|raised?\s+\$|million round|billion round|valuation|acqui(?:re|res|red|sition)|merger|deal)\b/i;
 export async function GET() {
