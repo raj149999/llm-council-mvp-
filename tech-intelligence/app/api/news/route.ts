@@ -63,9 +63,37 @@ const feeds = [
   {name:"Australia Technology & Startups",category:"Australia",url:"https://news.google.com/rss/search?q=(Australia+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-AU&gl=AU&ceid=AU:en"},
   {name:"New Zealand Technology & Startups",category:"New Zealand",url:"https://news.google.com/rss/search?q=(New+Zealand+technology+OR+AI+OR+startup+funding+OR+semiconductor+OR+tech+company)&hl=en-NZ&gl=NZ&ceid=NZ:en"},
 ];
+
+const countryPublisherFeeds = [
+  {country:"India",locale:"en-IN",gl:"IN",sources:[["The Economic Times","economictimes.indiatimes.com"],["Moneycontrol","moneycontrol.com"],["YourStory","yourstory.com"],["Inc42","inc42.com"]]},
+  {country:"Japan",locale:"en",gl:"JP",sources:[["The Japan Times","japantimes.co.jp"],["Nikkei Asia","asia.nikkei.com"],["NHK World","www3.nhk.or.jp"]]},
+  {country:"United Kingdom",locale:"en-GB",gl:"GB",sources:[["BBC News","bbc.co.uk"],["The Guardian","theguardian.com"],["Sifted","sifted.eu"],["The Register","theregister.com"]]},
+  {country:"Germany",locale:"de",gl:"DE",sources:[["Handelsblatt","handelsblatt.com"],["heise online","heise.de"],["Deutsche Welle","dw.com"],["Gründerszene","gruenderszene.de"]]},
+  {country:"France",locale:"fr",gl:"FR",sources:[["Les Echos","lesechos.fr"],["Frenchweb","frenchweb.fr"],["L’Usine Digitale","usine-digitale.fr"]]},
+  {country:"Netherlands",locale:"en",gl:"NL",sources:[["DutchNews","dutchnews.nl"],["Silicon Canals","siliconcanals.com"],["Techleap","techleap.nl"]]},
+  {country:"Sweden",locale:"sv",gl:"SE",sources:[["Breakit","breakit.se"],["Dagens industri","di.se"],["Nordic9","nordic9.com"]]},
+  {country:"Switzerland",locale:"en",gl:"CH",sources:[["SWI swissinfo.ch","swissinfo.ch"],["Startupticker","startupticker.ch"],["Handelszeitung","handelszeitung.ch"]]},
+  {country:"Brazil",locale:"pt-BR",gl:"BR",sources:[["Canaltech","canaltech.com.br"],["StartSe","startse.com"],["Valor Econômico","valor.globo.com"]]},
+  {country:"Argentina",locale:"es-419",gl:"AR",sources:[["iProUP","iproup.com"],["Infobae","infobae.com"],["Ámbito","ambito.com"]]},
+  {country:"Chile",locale:"es-419",gl:"CL",sources:[["Diario Financiero","df.cl"],["La Tercera","latercera.com"],["BioBioChile","biobiochile.cl"]]},
+  {country:"Colombia",locale:"es-419",gl:"CO",sources:[["Portafolio","portafolio.co"],["Enter.co","enter.co"],["El Espectador","elespectador.com"]]},
+  {country:"United Arab Emirates",locale:"en",gl:"AE",sources:[["The National","thenationalnews.com"],["Gulf News","gulfnews.com"],["WAM","wam.ae"]]},
+  {country:"Saudi Arabia",locale:"en",gl:"SA",sources:[["Arab News","arabnews.com"],["Zawya","zawya.com"],["Saudi Gazette","saudigazette.com.sa"]]},
+  {country:"Israel",locale:"en",gl:"IL",sources:[["Calcalist Tech","calcalistech.com"],["Globes","en.globes.co.il"],["The Times of Israel","timesofisrael.com"]]},
+  {country:"Australia",locale:"en-AU",gl:"AU",sources:[["ABC News Australia","abc.net.au"],["Startup Daily","startupdaily.net"],["Australian Financial Review"," afr.com".trim()]]},
+  {country:"New Zealand",locale:"en-NZ",gl:"NZ",sources:[["RNZ","rnz.co.nz"],["Stuff","stuff.co.nz"],["Interest.co.nz","interest.co.nz"]]},
+  {country:"Canada",locale:"en-CA",gl:"CA",sources:[["BetaKit","betakit.com"],["CBC News","cbc.ca"],["The Logic","thelogic.co"]]},
+  {country:"Mexico",locale:"es-419",gl:"MX",sources:[["Expansión","expansion.mx"],["El Economista","eleconomista.com.mx"],["Xataka México","xataka.com.mx"]]}
+].flatMap(({country,locale,gl,sources}) => sources.map(([name,domain]) => ({
+  name: `${country} / ${name}`,
+  category: country,
+  url: `https://news.google.com/rss/search?q=${encodeURIComponent(`site:${domain} (technology OR tecnología OR tech OR AI OR inteligencia artificial OR startup OR startups OR funding OR inversión OR semiconductor)`)}&hl=${locale}&gl=${gl}&ceid=${gl}:${locale.startsWith("es")?"es":locale.startsWith("pt")?"pt":locale.startsWith("de")?"de":locale.startsWith("fr")?"fr":locale.startsWith("sv")?"sv":"en"}`
+})));
+const allFeeds = [...feeds, ...countryPublisherFeeds];
+
 const fundingPattern = /\b(fund(?:ing|raise|raises|raised|raising)?|series [a-f]|seed round|venture capital|\bvc\b|investment|investor|raised?\s+\$|million round|billion round|valuation|acqui(?:re|res|red|sition)|merger|deal)\b/i;
 export async function GET() {
-  const results = await Promise.allSettled(feeds.map(async feed => {
+  const results = await Promise.allSettled(allFeeds.map(async feed => {
     const parsed = await parser.parseURL(feed.url);
     const items = (parsed.items || []).slice(0,30).map(item => ({
       id: item.guid || item.link || item.title || Math.random().toString(36),
@@ -86,7 +114,7 @@ export async function GET() {
     articles,
     updatedAt: new Date().toISOString(),
     feedsOnline: results.filter(r=>r.status==="fulfilled").length,
-    feedCount: feeds.length,
+    feedCount: allFeeds.length,
     fundingStories: articles.filter(a=>a.category==="Funding").length
   });
 }
