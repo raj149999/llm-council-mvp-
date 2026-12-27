@@ -22,3 +22,7 @@
 .desk-controls .tab.active{background:var(--lime);border-color:var(--lime);color:#17200b}
 .country-controls{padding:13px;background:linear-gradient(120deg,#111a26,#0f1620);border:1px solid var(--line);border-radius:12px}
 @media(max-width:560px){.toolbar{gap:13px}.desk-controls .tabs,.country-controls .tabs{gap:7px}.desk-controls .tab,.country-controls .tab{padding:10px 12px}}
+.language-picker{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 9px;color:var(--lime)}
+.language-picker select{max-width:135px;background:transparent;color:var(--text);border:0;outline:none;font-size:12px}
+.language-picker option{background:#101722;color:#edf3fa}
+@media(max-width:560px){.topright{gap:6px}.language-picker{padding:6px}.language-picker select{max-width:95px}}
