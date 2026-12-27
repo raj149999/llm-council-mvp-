@@ -26,6 +26,16 @@ export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
   const [history, setHistory] = useState<any[]>([]);
   const [tab, setTab] = useState<"verdict" | "advisors" | "reviews">("verdict");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("llm-council-theme");
+    if (saved === "dark" || saved === "light") setTheme(saved);
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("llm-council-theme", theme);
+  }, [theme]);
 
   async function loadHistory() {
     try {
@@ -77,7 +87,7 @@ export default function Home() {
   }
 
   return (
-    <main className="shell">
+    <main className="shell" data-theme={theme}>
       <aside className="sidebar">
         <a className="brand" href="#"><span className="brand-mark">✳</span><span>LLM<span className="muted">COUNCIL</span></span></a>
         <button className="new-btn" onClick={() => { setSession(null); setQuestion(""); setContext(""); setError(""); }}>＋ New council</button>
@@ -90,7 +100,7 @@ export default function Home() {
       </aside>
 
       <section className="main">
-        <header className="topbar"><span>DECISION INTELLIGENCE</span><span className="model-tag">MULTI-AGENT WORKFLOW</span></header>
+        <header className="topbar"><span>DECISION INTELLIGENCE</span><div className="topbar-actions"><span className="model-tag">MULTI-AGENT WORKFLOW</span><button className="theme-btn" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>{theme === "dark" ? "☀ Light mode" : "☾ Dark mode"}</button></div></header>
         {!session ? (
           <div className="hero">
             <div className="eyebrow"><span className="eyebrow-dot" /> FIVE MINDS. ONE CLEARER DECISION.</div>
