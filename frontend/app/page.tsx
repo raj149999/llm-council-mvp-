@@ -26,11 +26,11 @@ export default function Home() {
   const [session, setSession] = useState<Session | null>(null);
   const [history, setHistory] = useState<any[]>([]);
   const [tab, setTab] = useState<"verdict" | "advisors" | "reviews">("verdict");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "warm" | "dark">("warm");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("llm-council-theme");
-    if (saved === "dark" || saved === "light") setTheme(saved);
+    if (saved === "dark" || saved === "light" || saved === "warm") setTheme(saved);
   }, []);
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function Home() {
       </aside>
 
       <section className="main">
-        <header className="topbar"><span>DECISION INTELLIGENCE</span><div className="topbar-actions"><span className="model-tag">MULTI-AGENT WORKFLOW</span><button className="theme-btn" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>{theme === "dark" ? "☀ Light mode" : "☾ Dark mode"}</button></div></header>
+        <header className="topbar"><span>DECISION INTELLIGENCE</span><div className="topbar-actions"><span className="model-tag">MULTI-AGENT WORKFLOW</span><div className="theme-switch" role="group" aria-label="Choose color theme"><button className={`theme-btn ${theme === "light" ? "active" : ""}`} type="button" onClick={() => setTheme("light")} aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button className={`theme-btn ${theme === "warm" ? "active" : ""}`} type="button" onClick={() => setTheme("warm")} aria-label="Warm mode" title="Warm mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 9 9 9 9 0 0 1-9-9Z"/><path d="M3 19h18M6 16h12"/></svg></button><button className={`theme-btn ${theme === "dark" ? "active" : ""}`} type="button" onClick={() => setTheme("dark")} aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/></svg></button></div></div></header>
         {!session ? (
           <div className="hero">
             <div className="eyebrow"><span className="eyebrow-dot" /> FIVE MINDS. ONE CLEARER DECISION.</div>
