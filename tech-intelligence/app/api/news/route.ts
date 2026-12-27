@@ -12,7 +12,20 @@ const feeds = [
   {name:"TechCrunch Venture",category:"Funding",url:"https://techcrunch.com/category/venture/feed/"},
   {name:"Sifted",category:"Funding",url:"https://sifted.eu/feed"},
   {name:"Crunchbase News",category:"Funding",url:"https://news.crunchbase.com/feed/"},
-  {name:"EU-Startups",category:"Funding",url:"https://www.eu-startups.com/feed/"}
+  {name:"EU-Startups",category:"Funding",url:"https://www.eu-startups.com/feed/"},
+  {name:"Bloomberg Technology",category:"Big Tech",url:"https://feeds.bloomberg.com/technology/news.rss"},
+  {name:"Bloomberg Markets",category:"Markets",url:"https://feeds.bloomberg.com/markets/news.rss"},
+  {name:"CNBC Top News",category:"Markets",url:"https://www.cnbc.com/id/100003114/device/rss/rss.html"},
+  {name:"Financial Times Companies",category:"Big Tech",url:"https://www.ft.com/companies?format=rss"},
+  {name:"Reuters",category:"Markets",url:"https://news.google.com/rss/search?q=site%3Areuters.com%2Fbusiness+OR+site%3Areuters.com%2Ftechnology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Microsoft Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Microsoft+company+technology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Apple Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Apple+company+technology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Amazon Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Amazon+company+technology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Meta Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Meta+company+technology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Tesla Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Tesla+company+technology&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"AMD Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=AMD+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"Intel Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=Intel+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"},
+  {name:"TSMC Watch",category:"Big Tech",url:"https://news.google.com/rss/search?q=TSMC+semiconductor&hl=en-US&gl=US&ceid=US%3Aen"}
 ];
 const fundingPattern = /\b(fund(?:ing|raise|raises|raised|raising)?|series [a-f]|seed round|venture capital|\bvc\b|investment|investor|raised?\s+\$|million round|billion round|valuation|acqui(?:re|res|red|sition)|merger|deal)\b/i;
 export async function GET() {
